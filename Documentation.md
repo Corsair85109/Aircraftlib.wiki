@@ -50,4 +50,62 @@ virtual float WaterForwardDrag (water drag in the horizontal movement plane)
 virtual float WaterVerticalDrag (water drag vertically, ensures boat doesn't rocket upwards underwater)
 
 ## Engines
-With just the vehicle types above, you do not get the rotation crosshair or throttle controlled engines. Those are implimented in special engine classes inheriting from ModVehicleEngine (from vf).
+With just the vehicle types above, you do not get the rotation crosshair or throttle controlled engines. Those are implimented in special engine classes inheriting from ModVehicleEngine (from vf), which you can inherit your own engine classes from. 
+
+### ThrottledEngine
+Inherits from ModVehicleEngine
+
+W and S keys control engine power instead of just full forwards/backwards
+
+**Properties**
+
+abstract float MaxForwardThrust (max thrust forwards)
+
+abstract float MaxReverseThrust (max thrust backwards)
+
+abstract bool HasReverse (can it go backwards?)
+
+virtual bool CanStrafe (can it go sideways while looking stright?)
+
+virtual bool CanStrafeOnLand (even if it can strafe, can it strafe above water?)
+
+virtual float StrafeThrust (thrust sideways)
+
+abstract Transform ThrustPosition (should be an empty gameobject at the position where the thrust force is, will apply torque depending on location)
+
+virtual bool AnyThrustPosition (if true, it will prevent torque from being applied regardless of the position of the thrust force)
+
+abstract bool PitchBack (if true, an extra unrealistic backwards torque will be applied when moving forwards, inverted when backwards)
+
+virtual float PitchBackMult (how much the above effect happens)
+
+virtual float BasePowerConsumptionPerSecond (how much power is used with no upgrades)
+
+virtual float UnderWaterThrustMult (thrust is multiplied by this value when underwater, useful for when you want more thrust when underwater)
+
+virtual int ThrottleChangeStep (how much the throttle changes when the W or S key is pressed)
+
+virtual int throttleDeadzone (percentage the throttle must be within for it to snap to 0)
+
+### BoatEngine
+Inherits from ThrottledEngine
+
+Rotates using cyclops style rotation and not the mouse
+
+**Properties:**
+
+abstract float MaxTurnForce (max torque to turn sideways)
+
+abstract float TurnTiltForce (torque to tilt the vehicle when turning)
+
+abstract int SpeedAtMaxTilt (the speed above which the tilt torque is at maximum)
+
+abstract int SpeedAtMaxYaw (the speed above which the turning torque is at maximum)
+
+abstract bool TurnDependsOnSpeed (if false, the yaw torque will be the same no matter the speed)
+
+### RCPlaneEngine
+Inherits from ThrottledEngine
+
+Pitch and roll controlled by rotation crosshair ui
+
