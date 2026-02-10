@@ -109,3 +109,14 @@ Inherits from ThrottledEngine
 
 Pitch and roll controlled by rotation crosshair ui
 
+**Properties:**
+
+virtual bool HasThrustVectoring (can it rotate with no airspeed?)
+
+virtual float rollSensitivity
+
+virtual float pitchSensitivity
+
+virtual float yawSensitivity
+
+virtual float speedDiv (when determining torque multiplier for speed, velocity is divided by this value. When velocity = this, the torque will be equal to the sensitivity at max crosshair displacement)
