@@ -44,9 +44,13 @@ Automatically floats on the water with realistic wave height
 **Properties:**
 
 abstract List<GameObject> BuoyancyPoints (should be a list of empty gameobjects at four corners of the prefab, at the height the waterline should be)
+
 abstract float BuoyancyDepthToFullSubmerge (how far down a buoyancy point needs to be for the boat to be fully submerged)
+
 abstract float BuoyancyMult (how strong the buoyancy force of the boat is)
+
 virtual float WaterForwardDrag (water drag in the horizontal movement plane)
+
 virtual float WaterVerticalDrag (water drag vertically, ensures boat doesn't rocket upwards underwater)
 
 ## Engines
